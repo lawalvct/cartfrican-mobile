@@ -32,12 +32,24 @@ client-generated UUIDs and synchronized idempotently.
 
 ```bash
 npm install
-cp .env.example .env.local   # point EXPO_PUBLIC_API_URL at your running cartfrican-api
+cp .env.example .env.local   # set EXPO_PUBLIC_API_BASE_URL to the reachable API URL
+npm run api:generate         # regenerate contract types after API/OpenAPI changes
 npx expo start               # then press "a" for Android emulator
 ```
 
 Create a development build early — printing and scanning need native modules that
 Expo Go cannot load.
+
+## Phase 1 foundation
+
+The current mobile slice implements short-lived POS device-code activation, stable
+installation UUID persistence, SecureStore-only access/refresh tokens, refresh rotation,
+staff login, and a same-vendor `pos.sell` permission check before entering the POS shell.
+Device activation survives operator logout; credentials do not use AsyncStorage or web
+local storage.
+
+Validate changes with `npm run typecheck`, `npm run lint`, `npm test`, and an Expo export
+or development build. Hardware validation still requires a physical target device.
 
 ## Architecture documentation
 
